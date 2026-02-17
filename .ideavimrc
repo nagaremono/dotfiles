@@ -407,9 +407,9 @@ nmap <leader>wv <c-w>v
 nmap <leader>wd <Action>(CloseContent)
 
 """ LSP
-nmap <leader>ca <Action>(RefactoringMenu)
-vmap <leader>ca <Action>(RefactoringMenu)
-nmap <leader>cA <Action>(ShowIntentionActions)
+nmap <leader>ca <Action>(ShowIntentionActions)
+vmap <leader>ca <Action>(ShowIntentionActions)
+nmap <leader>cA <Action>(RefactoringMenu)
 
 """ git
 nmap <leader>gg <Action>(ActivateVersionControlToolWindow)
@@ -423,4 +423,7 @@ nnoremap <leader>e :NERDTreeToggle<CR>
 
 """ Run/Debug"
 nmap <leader>rx <Action>(Run)
-nmap <leader>rx <Action>(Debug)
+nmap <leader>rd <Action>(Debug)
+
+""" Context
+nmap <S-k> <Action>(ShowHoverInfo)
