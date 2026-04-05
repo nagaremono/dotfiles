@@ -18,7 +18,8 @@ au FocusGained,BufEnter * silent! checktime
 let mapleader = ","
 
 " Fast saving
-nmap <leader>w :w!<cr>
+" nmap <leader>w :w!<cr>
+nmap <leader>w <Action>(SaveAll)
 
 " Remap escape
 inoremap jk <Esc>
@@ -384,7 +385,7 @@ map <leader>z <Action>(ToggleDistractionFreeMode)
 
 """ map <leader>e <Action>(SelectInProjectView)
 """ map <leader>e <Action>(SelectInProjectView)
-map <leader>h <Action>(Vcs.ShowTabbedFileHistory)
+" map <leader>h <Action>(Vcs.ShowTabbedFileHistory)
 
 " Show a few lines of context around the cursor. Note that this makes the
 " text scroll if you mouse-click near the start or end of the window.
@@ -404,12 +405,20 @@ nmap <leader>ws <c-w>s
 nmap <leader>wv <c-w>v
 
 " Close "
-nmap <leader>wd <Action>(CloseContent)
+nmap <leader>wd <Action>(Unsplit)
 
 """ LSP
 nmap <leader>ca <Action>(ShowIntentionActions)
 vmap <leader>ca <Action>(ShowIntentionActions)
 nmap <leader>cA <Action>(RefactoringMenu)
+
+nmap gd <Action>(GotoDeclaration)
+nmap gD <Action>(GotoDeclaration)
+nmap gr <Action>(FindUsages)
+nmap gI <Action>(GotoImplementation)
+nmap gy <Action>(GotoTypeDeclaration)
+nmap gK <Action>(ParameterInfo)
+imap <C-k> <C-o><Action>(ParameterInfo)
 
 """ git
 nmap <leader>gg <Action>(ActivateVersionControlToolWindow)
